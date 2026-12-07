@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import { MessageCircle, Eye } from 'lucide-react';
 import '../style/TemplateList.scss';
@@ -17,7 +17,7 @@ const TemplateItem = ({ tpl, expandedId, setExpandedId }) => {
   }, [tpl.description]);
 
   return (
-    <article className="template-card">
+    <article id={tpl.id} className="template-card">
       <div className="card-image">
         <img
           src={tpl.thumbnail_url}
@@ -52,14 +52,13 @@ const TemplateItem = ({ tpl, expandedId, setExpandedId }) => {
         </div>
         <h3>{tpl.title}</h3>
 
-        {/* 🚀 포트폴리오 스타일 구조로 변경 */}
         <div className={`desc-wrap ${isExpanded ? 'expanded' : ''}`}>
           <p className="desc-text" ref={descriptionRef}>
             {tpl.description}
           </p>
           {(showBtn || isExpanded) && (
-            <button 
-              className="btn-inline-more" 
+            <button
+              className="btn-inline-more"
               onClick={(e) => {
                 e.preventDefault();
                 setExpandedId(isExpanded ? null : tpl.id);
@@ -75,8 +74,9 @@ const TemplateItem = ({ tpl, expandedId, setExpandedId }) => {
 };
 
 function TemplateList() {
+  const location = useLocation();
   const [templates, setTemplates] = useState([]);
-  const [loading, setLoading] = useState(false); // 초기값을 false로 잡고 필요할 때 켭니다.
+  const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState('ALL');
   const [hasMore, setHasMore] = useState(true);
   const [expandedId, setExpandedId] = useState(null);
@@ -84,69 +84,58 @@ function TemplateList() {
 
   const categories = ['ALL', 'COMMERCE', 'PORTFOLIO'];
 
-  // 🚀 수정된 페칭 로직
-  const fetchTemplates = useCallback(async (isInitial = false) => {
-    if (loading) return; // 중복 호출 방지
-    setLoading(true);
-
-    // 🔥 핵심: templates.length 대신 함수형 업데이트 내부의 값을 활용하거나 
-    // 호출 시점의 정확한 offset 계산이 필요합니다.
-    setTemplates(prev => {
-      const start = isInitial ? 0 : prev.length;
-      const end = start + ITEMS_PER_PAGE - 1;
-
-      // 비동기 함수를 내부에서 호출하기 위해 즉시 실행 함수 처리하거나 밖에서 계산합니다.
-      (async () => {
-        let query = supabase.from('templates').select('*', { count: 'exact' });
-        query = query.neq('category', 'CORPORATE');
-        if (filter !== 'ALL') query = query.ilike('category', `%${filter.trim()}%`);
-
-        const { data, count, error } = await query
-          .order('created_at', { ascending: false })
-          .range(start, end);
-
-        if (!error && data) {
-          setTemplates(prevList => isInitial ? data : [...prevList, ...data]);
-          setHasMore(count > (isInitial ? data.length : prev.length + data.length));
-        }
-        setLoading(false);
-      })();
-
-      return prev; // 일단 현재 상태 유지 (비동기 완료 후 업데이트됨)
-    });
-  }, [filter]); // 의존성에서 templates.length 제거 (무한루프 방지)
-
-  // 🚀 실제 호출용 useEffect (위의 복잡한 로직을 단순화한 버전)
+  // 데이터 페칭 로직 단일화
   const loadData = useCallback(async (isInitial = false) => {
     setLoading(true);
-    const currentLength = isInitial ? 0 : templates.length;
-    const start = currentLength;
+    const start = isInitial ? 0 : templates.length;
     const end = start + ITEMS_PER_PAGE - 1;
 
     let query = supabase.from('templates').select('*', { count: 'exact' });
     query = query.neq('category', 'CORPORATE');
-    if (filter !== 'ALL') query = query.ilike('category', `%${filter.trim()}%`);
+    if (filter !== 'ALL') {
+      query = query.ilike('category', `%${filter.trim()}%`);
+    }
 
     const { data, count, error } = await query
       .order('created_at', { ascending: false })
       .range(start, end);
 
     if (!error && data) {
-      setTemplates(prev => isInitial ? data : [...prev, ...data]);
+      setTemplates((prev) => (isInitial ? data : [...prev, ...data]));
       setHasMore(count > (isInitial ? data.length : templates.length + data.length));
     }
     setLoading(false);
-  }, [filter, templates.length]); // templates.length가 변할 때마다 함수 갱신
+  }, [filter, templates.length]);
 
+  // 1. 초기 진입 및 필터 변경 시 데이터 로드 (누락되었던 부분 복구)
   useEffect(() => {
-    loadData(true); // 필터 변경 시 초기화
+    loadData(true);
   }, [filter]);
+
+  // 2. 데이터 로딩 완료 후 해시(#latest 또는 #tpl-cafe24-03 등)에 맞춰 해당 카드로 이동
+  useEffect(() => {
+    if (!loading && templates.length > 0 && location.hash) {
+      const hashValue = location.hash.replace('#', '');
+      const targetId = hashValue === 'latest' ? templates[0].id : hashValue;
+      const targetEl = document.getElementById(targetId);
+
+      if (targetEl) {
+        const timer = setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [loading, templates, location.hash]);
 
   return (
     <section className="ykinas-templates">
       <div className="template-header">
         <span className="sub-title">PREMIUM ASSETS</span>
-        <h2 className="main-title">READY-TO-USE <br /><span className="highlight">TEMPLATES</span></h2>
+        <h2 className="main-title">
+          READY-TO-USE <br />
+          <span className="highlight">TEMPLATES</span>
+        </h2>
       </div>
 
       <div className="filter-bar">
@@ -172,12 +161,13 @@ function TemplateList() {
         ))}
       </div>
 
-      {/* 3. 로딩 및 하단 버튼 로직 */}
       {loading && <div className="loading-msg">데이터를 불러오는 중...</div>}
 
       {hasMore && !loading && (
         <div className="portfolio-footer">
-          <button className="btn-loadmore" onClick={() => fetchTemplates()}>LOAD MORE</button>
+          <button className="btn-loadmore" onClick={() => loadData(false)}>
+            LOAD MORE
+          </button>
         </div>
       )}
 

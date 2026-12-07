@@ -1,5 +1,6 @@
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, useParams, Outlet, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useParams, Outlet, Navigate, useLocation, useNavigate } from 'react-router-dom';
+
 import { TEMPLATES } from './data/template';
 import Home from './pages/Home';
 import Header from './components/Header';
@@ -25,9 +26,9 @@ const PublicLayout = () => (
   </div>
 );
 
-// 2. 컴포넌트 정의
 const TemplateRenderer = () => {
   const { id } = useParams();
+  const navigate = useNavigate(); // ← 추가
   const currentId = id || 'tpl-01';
   const templateData = TEMPLATES.find((t) => t.id === currentId);
 
@@ -36,7 +37,7 @@ const TemplateRenderer = () => {
       <div style={{ padding: '100px', color: '#fff', textAlign: 'center', background: '#000', height: '100vh' }}>
         <h2>템플릿을 찾을 수 없습니다 (ID: {id})</h2>
         <button
-          onClick={() => (window.location.href = '/templates')}
+          onClick={() => navigate('/templates#latest')}
           style={{ color: '#00ff00', background: 'none', border: '1px solid #00ff00', padding: '10px 20px', cursor: 'pointer', marginTop: '20px' }}
         >
           목록으로 돌아가기
@@ -48,11 +49,27 @@ const TemplateRenderer = () => {
   return (
     <AristideV1
       data={templateData}
-      onClose={() => window.history.back()}
-      onInquiry={() => (window.location.href = '/contact')}
+      onClose={() => navigate(-1)}
+      onInquiry={() => navigate('/contact')}
     />
   );
 };
+
+
+
+// ★ 페이지 이동 시 스크롤 최상단 초기화 (해시 이동 제외)
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
+
+  return null;
+};
+
 
 function App() {
   // ★ 접속한 도메인이 서브도메인(admin.ykinas.com)인지 판별하는 핵심 방어 로직
@@ -60,6 +77,8 @@ function App() {
 
   return (
     <Router>
+      <ScrollToTop /> {/* ← Router 바로 아래에 추가 */}
+
       <Suspense fallback={<div className="loading-spinner">Loading...</div>}>
         <Routes>
 
@@ -96,6 +115,7 @@ function App() {
         </Routes>
       </Suspense>
     </Router>
+
   );
 }
 
