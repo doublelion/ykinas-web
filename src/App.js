@@ -8,6 +8,7 @@ import Footer from './components/Footer';
 import Portfolio from './pages/Portfolio';
 import TemplateList from './pages/TemplateList';
 import AristideV1 from './components/templates/AristideV1';
+import About from './pages/About';
 import './App.scss';
 
 // 무거운 페이지는 lazy 로딩으로 성능 최적화
@@ -99,6 +100,7 @@ function App() {
             <>
               <Route element={<PublicLayout />}>
                 <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/audit" element={<Audit />} />
                 <Route path="/contact" element={<Contact />} />

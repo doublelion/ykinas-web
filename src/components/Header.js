@@ -66,6 +66,7 @@ function Header() {
           </Link>
 
           {/* 🚀 데스크탑 템플릿 메뉴 추가 */}
+          <Link to="/about">About</Link>
           <Link to="/templates">템플릿</Link>
 
           <Link to="/portfolio">포트폴리오</Link>
@@ -115,7 +116,7 @@ function Header() {
           <Link to="/audit" className="nav-audit-btn" onClick={closeMenu}>
             무료 웹 진단
           </Link>
-
+          <Link to="/about">About</Link>
           {/* 🚀 모바일 템플릿 메뉴 추가 */}
           <Link to="/templates" onClick={closeMenu}>
             템플릿

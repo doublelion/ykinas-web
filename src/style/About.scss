@@ -1,0 +1,213 @@
+@use '../style/variables' as *;
+
+.about-page {
+  width: 100%;
+  color: var(--text-color);
+
+  .about-inner {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .about-hero {
+    padding: 12rem 2rem 10rem;
+
+    h1 {
+      margin-top: 2.5rem;
+      font-size: clamp(4rem, 7vw, 8rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+
+      span {
+        color: $ykinas-blue;
+      }
+    }
+
+    .about-lead {
+      margin-top: 4rem;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .about-description {
+      max-width: 760px;
+      margin-top: 2rem;
+      color: var(--footer-text);
+      font-size: 1.6rem;
+      line-height: 2;
+      word-break: keep-all;
+    }
+  }
+
+  .about-eyebrow,
+  .about-section-heading>span {
+    font-family: 'D-DIN', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.35rem;
+    color: $ykinas-blue;
+  }
+
+  .about-services {
+    padding: 8rem 2rem;
+    border-top: 1px solid var(--border-line);
+    border-bottom: 1px solid var(--border-line);
+
+    .about-section-heading {
+      margin-bottom: 5rem;
+
+      h2 {
+        margin-top: 1.5rem;
+        font-size: clamp(3rem, 5vw, 5rem);
+      }
+    }
+
+    .about-service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+
+    .about-service-item {
+      padding: 3.5rem 3rem;
+      border-top: 1px solid var(--border-line);
+
+      &:nth-child(odd) {
+        border-right: 1px solid var(--border-line);
+      }
+
+      .service-number {
+        color: $ykinas-blue;
+        font-family: 'D-DIN', sans-serif;
+        font-size: 1.4rem;
+      }
+
+      h3 {
+        margin-top: 2rem;
+        font-size: 2rem;
+      }
+
+      p {
+        margin-top: 1.5rem;
+        color: var(--footer-text);
+        font-size: 1.5rem;
+        line-height: 1.8;
+      }
+    }
+  }
+
+  .about-approach {
+    padding: 10rem 2rem;
+
+    h2 {
+      margin-top: 2.5rem;
+      font-size: clamp(3.5rem, 6vw, 6.5rem);
+      line-height: 1.15;
+    }
+
+    p {
+      max-width: 700px;
+      margin-top: 3rem;
+      color: var(--footer-text);
+      font-size: 1.6rem;
+      line-height: 2;
+      word-break: keep-all;
+    }
+
+    .about-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 4rem;
+
+      span {
+        padding: 1rem 1.8rem;
+        border: 1px solid var(--border-line);
+        border-radius: 3rem;
+        font-family: 'D-DIN', sans-serif;
+        font-size: 1.2rem;
+        letter-spacing: 0.1rem;
+      }
+    }
+  }
+
+  .about-business {
+    padding: 7rem 2rem;
+    border-top: 1px solid var(--border-line);
+    background: rgba(255, 255, 255, 0.02);
+
+    h2 {
+      margin-top: 1.5rem;
+      margin-bottom: 3rem;
+      font-size: 3rem;
+    }
+
+    dl {
+      max-width: 800px;
+
+      div {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 2rem;
+        padding: 1.8rem 0;
+        border-bottom: 1px solid var(--border-line);
+      }
+
+      dt {
+        color: var(--footer-text);
+        font-family: 'D-DIN', sans-serif;
+        font-size: 1.3rem;
+        letter-spacing: 0.05rem;
+      }
+
+      dd {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .about-page {
+    .about-hero {
+      padding: 8rem 2.5rem 7rem;
+
+      .about-lead {
+        font-size: 1.7rem;
+      }
+
+      .about-description {
+        font-size: 1.45rem;
+      }
+    }
+
+    .about-services {
+      padding: 6rem 2rem;
+
+      .about-service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-service-item {
+        padding: 3rem 1rem;
+
+        &:nth-child(odd) {
+          border-right: 0;
+        }
+      }
+    }
+
+    .about-approach {
+      padding: 7rem 2rem;
+    }
+
+    .about-business {
+      padding: 6rem 2rem;
+
+      dl div {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+    }
+  }
+}
