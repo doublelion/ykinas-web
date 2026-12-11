@@ -53,14 +53,8 @@
       height: 60vh;
     }
 
-    .hero-background-glow {
-      z-index: 0; // 기존 2에서 0으로 변경
-    }
-
-    
     // Swiper 루트 요소
     .hero-swiper {
-      z-index: 1;
       width: 100%;
       height: 100% !important;
 
@@ -595,7 +589,7 @@
       .highlight-desc {
         font-size: 1.6rem;
         line-height: 1.8;
-        white-space: pre-wrap;
+        white-space: pre-wrap; 
         word-break: keep-all;
         opacity: 0.8;
         margin-bottom: 3.5rem;
