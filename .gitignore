@@ -32,9 +32,12 @@ yarn-error.log*
 .cache/
 .vscode/
 
-# 빌드 결과물 제외 (CSS/MAP)
+# 개별 컴파일 CSS 제외
 src/**/*.css
 src/**/*.css.map
+
+# 빌드 결과물 제외
+/build
 
 # api/inject.js
 
