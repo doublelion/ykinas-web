@@ -1,126 +1,216 @@
+
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '../supabaseClient';
-import { Monitor, ShoppingCart, Settings, ArrowRight, Sparkles } from 'lucide-react';
+import {
+  Monitor,
+  ShoppingCart,
+  Settings,
+  ArrowRight,
+  Sparkles,
+  Code2,
+  Layers,
+  Globe2,
+  Palette,
+  Rocket,
+  CheckCircle2,
+  ChevronRight,
+  Zap,
+  Search,
+  PenTool,
+  Laptop,
+  Wrench
+} from 'lucide-react';
 import Button from '../components/Button';
 import { useNavigate } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, EffectFade } from 'swiper/modules';
 
-// Swiper 스타일 임포트
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import '../style/Home.scss';
 
-// 하이엔드 톤앤매너 & 3박자(디자인-솔루션-기획) 최종 선별 이미지 데이터
+// ==========================================
+// 1. HERO SLIDES
+// ==========================================
+
 const HERO_SLIDES = [
   {
     id: 1,
-    title: "Next Generation",
-    highlight: "Web Solution",
-    desc: "와이키나스는 홈페이지 제작부터 쇼핑몰 구축까지, 귀사의 비즈니스를 디지털로 전환하는 최적의 파트너입니다.",
-    features: ["최신 프레임워크 기반 개발", "고성능 API 인터페이스", "철저한 보안 및 최적화"],
-    bgImage: "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=2070"
+    eyebrow: 'YKINAS DIGITAL LABS',
+    title: 'Beyond Digital.',
+    highlight: 'Build Your Future.',
+    desc: '비즈니스의 가능성을 디지털로 설계합니다. 기획부터 디자인, 개발과 배포까지 직접 완성하는 웹 솔루션.',
+    features: ['WEB EXPERIENCE', 'DIGITAL COMMERCE', 'CUSTOM DEVELOPMENT'],
+    bgImage:
+      'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&q=85&w=2400'
   },
   {
     id: 2,
-    title: "Tech & Design",
-    highlight: "Architecture",
-    desc: "사용자 중심의 설계와 고성능 최적화로 비즈니스 성장을 견인하는 완벽한 플랫폼을 구축합니다.",
-    features: [
-      "UI/UX 인터랙티브 디자인",
-      "고급 퍼블리싱 기술 적용",
-      "일관된 브랜드 아이덴티티",
-      "사용자 여정 최적화 설계"
-    ],
-    bgImage: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=2064"
+    eyebrow: 'DESIGN MEETS TECHNOLOGY',
+    title: 'Designed to Inspire.',
+    highlight: 'Engineered to Perform.',
+    desc: '감각적인 UI/UX와 탄탄한 프론트엔드 기술을 결합해 브랜드의 가치를 높이는 디지털 경험을 만듭니다.',
+    features: ['UI / UX DESIGN', 'FRONTEND ENGINEERING', 'PERFORMANCE'],
+    bgImage:
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=85&w=2400'
   },
   {
     id: 3,
-    title: "Scalable",
-    highlight: "Planning",
-    desc: "비즈니스의 본질을 꿰뚫는 기획과 확장이 용이한 시스템 설계로 미래 성장을 지원합니다.",
-    features: [
-      "전략적 비즈니스 기획",
-      "데이터 기반 아키텍처",
-      "지속 가능한 시스템 설계",
-      "글로벌 표준 기술 준수"
-    ],
-    bgImage: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=2070"
+    eyebrow: 'COMMERCE WITHOUT LIMITS',
+    title: 'Make Your Business',
+    highlight: 'Go Further.',
+    desc: '국내 커머스부터 글로벌 이커머스까지. 비즈니스 환경과 성장 단계에 맞는 최적의 플랫폼을 구축합니다.',
+    features: ['CAFE24', 'WORDPRESS', 'SHOPIFY'],
+    bgImage:
+      'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&q=85&w=2400'
   }
 ];
 
 // ==========================================
-// [개별 컴포넌트 분리] 포트폴리오 프리뷰 카드
+// 2. PLATFORM DATA
 // ==========================================
+
+const PLATFORMS = [
+  {
+    id: 'cafe24',
+    number: '01',
+    name: 'CAFE24',
+    category: 'DOMESTIC E-COMMERCE',
+    desc: '국내 쇼핑몰 구축과 커스텀 기능 개발. 브랜드에 맞는 쇼핑 경험과 운영 효율을 설계합니다.',
+    tags: ['쇼핑몰 구축', '스킨 커스터마이징', '기능 개발'],
+    icon: ShoppingCart
+  },
+  {
+    id: 'wordpress',
+    number: '02',
+    name: 'WORDPRESS',
+    category: 'WEBSITE & CONTENT',
+    desc: '기업 홈페이지와 브랜드 웹사이트. 콘텐츠 관리와 검색엔진 최적화를 고려한 웹사이트를 제작합니다.',
+    tags: ['기업 홈페이지', '반응형 웹', 'SEO'],
+    icon: Globe2
+  },
+  {
+    id: 'shopify',
+    number: '03',
+    name: 'SHOPIFY',
+    category: 'GLOBAL COMMERCE',
+    desc: '글로벌 시장을 위한 이커머스 구축. 테마 커스터마이징부터 브랜드 중심의 쇼핑 경험까지 구현합니다.',
+    tags: ['글로벌 쇼핑몰', 'OS 2.0', '테마 개발'],
+    icon: Layers
+  }
+];
+
+// ==========================================
+// 3. PORTFOLIO PREVIEW CARD
+// ==========================================
+
 const PreviewItem = ({ project, navigate }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const descriptionRef = useRef(null);
   const [showBtn, setShowBtn] = useState(false);
+  const descriptionRef = useRef(null);
 
   useEffect(() => {
-    if (descriptionRef.current) {
-      // 실제 텍스트 높이가 컨테이너(2줄 제한) 높이보다 크면 더보기 버튼 노출
-      setShowBtn(descriptionRef.current.scrollHeight > descriptionRef.current.clientHeight);
-    }
+    const element = descriptionRef.current;
+
+    if (!element) return;
+
+    const checkOverflow = () => {
+      setShowBtn(element.scrollHeight > element.clientHeight + 1);
+    };
+
+    checkOverflow();
+
+    const observer = new ResizeObserver(checkOverflow);
+    observer.observe(element);
+
+    return () => observer.disconnect();
   }, [project.desc]);
 
+  const projectTags = Array.isArray(project.tags)
+    ? project.tags
+    : project.tags
+      ?.split(',')
+      .map((tag) => tag.replace(/[\[\]" ]/g, ''));
+
   return (
-    <article className="portfolio-item preview-card">
-      <div className="item-image" onClick={() => navigate('/portfolio')}>
-        <img src={project.img_url} alt={project.title} loading="lazy" />
-        <div className="overlay">
-          <Button text="자세히 보기" onClick={(e) => {
-            e.stopPropagation(); // 중복 클릭 방지
+    <article className="preview-card">
+      <div
+        className="item-image"
+        onClick={() => navigate('/portfolio')}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
             navigate('/portfolio');
-          }} />
-        </div>
-        <div className="card-hover-icon">
-          <ArrowRight size={32} color="#00f2ff" />
+          }
+        }}
+      >
+        {project.img_url ? (
+          <img
+            src={project.img_url}
+            alt={project.title || 'YKINAS portfolio'}
+            loading="lazy"
+          />
+        ) : (
+          <div className="image-placeholder">
+            <Code2 size={40} />
+          </div>
+        )}
+
+        <div className="image-overlay">
+          <span>VIEW PROJECT</span>
+          <ArrowRight size={22} />
         </div>
       </div>
 
       <div className="item-info">
-        <span className="category">{project.category}</span>
+        <span className="category">{project.category || 'PROJECT'}</span>
+
         <h3>{project.title}</h3>
 
         <div className={`desc-wrap ${isExpanded ? 'expanded' : ''}`}>
           <p className="desc-text" ref={descriptionRef}>
             {project.desc}
           </p>
+
           {(showBtn || isExpanded) && (
-            <button className="btn-inline-more" onClick={() => setIsExpanded(!isExpanded)}>
-              {isExpanded ? ' [접기]' : '... 더보기'}
+            <button
+              type="button"
+              className="btn-inline-more"
+              onClick={() => setIsExpanded((prev) => !prev)}
+            >
+              {isExpanded ? '접기' : '더보기'}
             </button>
           )}
         </div>
 
-        <div className="tags">
-          {Array.isArray(project.tags) ? (
-            project.tags.map((tag, idx) => (
-              <span key={`${project.id}-${idx}`} className="tag">{tag}</span>
-            ))
-          ) : (
-            project.tags?.split(',').map((tag, idx) => (
-              <span key={`${project.id}-${idx}`} className="tag">{tag.replace(/[\[\]\" ]/g, '')}</span>
-            ))
-          )}
-        </div>
+        {projectTags?.length > 0 && (
+          <div className="tags">
+            {projectTags.map((tag, idx) => (
+              <span key={`${project.id}-${idx}`}>{tag}</span>
+            ))}
+          </div>
+        )}
       </div>
     </article>
   );
 };
 
 // ==========================================
-// 메인 홈 컴포넌트
+// 4. MAIN HOME COMPONENT
 // ==========================================
+
 function Home() {
   const navigate = useNavigate();
+
   const [previewProjects, setPreviewProjects] = useState([]);
   const [latestTemplate, setLatestTemplate] = useState(null);
+  const [templateLoading, setTemplateLoading] = useState(true);
 
   useEffect(() => {
-    // 최신 포트폴리오 2개 페칭
+    let isMounted = true;
+
     const fetchLatestProjects = async () => {
       const { data, error } = await supabase
         .from('projects')
@@ -128,24 +218,37 @@ function Home() {
         .order('sort_order', { ascending: true })
         .range(0, 1);
 
-      if (!error && data) setPreviewProjects(data);
+      if (!isMounted) return;
+
+      if (!error && data) {
+        setPreviewProjects(data);
+      }
     };
 
-    // 최신 템플릿 1개 페칭 (CORPORATE 제외)
     const fetchLatestTemplate = async () => {
       const { data, error } = await supabase
         .from('templates')
         .select('*')
         .neq('category', 'CORPORATE')
-        .order('created_at', { ascending: false }) // 최신 등록순
+        .order('created_at', { ascending: false })
         .limit(1)
-        .single(); // 1개만 가져오기
+        .single();
 
-      if (!error && data) setLatestTemplate(data);
+      if (!isMounted) return;
+
+      if (!error && data) {
+        setLatestTemplate(data);
+      }
+
+      setTemplateLoading(false);
     };
 
     fetchLatestProjects();
     fetchLatestTemplate();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const handleInquiry = () => {
@@ -154,116 +257,534 @@ function Home() {
 
   return (
     <div className="home-container">
-      {/* 리뉴얼된 히어로 스와이퍼 섹션 */}
+
+      {/* ======================================
+          HERO SECTION
+      ====================================== */}
+
       <header className="hero-slider-section">
+        <div className="hero-background-glow" />
+
         <Swiper
           modules={[Autoplay, Pagination, EffectFade]}
           effect="fade"
-          speed={1000}
-          autoplay={{ delay: 5000, disableOnInteraction: false }}
+          speed={1100}
+          autoplay={{
+            delay: 6000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true
+          }}
           pagination={{ clickable: true }}
-          loop={true}
+          loop
           className="hero-swiper"
         >
           {HERO_SLIDES.map((slide) => (
             <SwiperSlide key={slide.id}>
-              <div className="slide-bg" style={{ backgroundImage: `url(${slide.bgImage})` }}>
-                <div className="overlay"></div>
-              </div>
-              <div className="slide-content">
-                <h2>
-                  {slide.title} <br /> <span className="highlight">{slide.highlight}</span>
-                </h2>
+              <div
+                className="slide-bg"
+                style={{ backgroundImage: `url("${slide.bgImage}")` }}
+              />
+
+              <div className="hero-overlay" />
+
+              <div className="hero-content">
+                <span className="hero-eyebrow">
+                  <span className="eyebrow-line" />
+                  {slide.eyebrow}
+                </span>
+
+                <h1>
+                  {slide.title}
+                  <br />
+                  <span className="highlight">{slide.highlight}</span>
+                </h1>
+
                 <p className="hero-desc">{slide.desc}</p>
 
-                {slide.features.length > 0 && (
-                  <ul className="hero-features">
-                    {slide.features.map((feature, idx) => (
-                      <li key={idx}>{feature}</li>
-                    ))}
-                  </ul>
-                )}
+                <div className="hero-features">
+                  {slide.features.map((feature) => (
+                    <span key={feature}>{feature}</span>
+                  ))}
+                </div>
 
                 <div className="hero-btns">
-                  <Button text="프로젝트 문의하기" onClick={handleInquiry} />
+                  <Button
+                    text="프로젝트 문의하기"
+                    onClick={handleInquiry}
+                  />
+
+                  <button
+                    type="button"
+                    className="hero-link-btn"
+                    onClick={() => navigate('/portfolio')}
+                  >
+                    포트폴리오 보기
+                    <ArrowRight size={18} />
+                  </button>
                 </div>
+              </div>
+
+              <div className="hero-side-label">
+                <span>YKINAS</span>
+                <span>WEB & COMMERCE SOLUTIONS</span>
               </div>
             </SwiperSlide>
           ))}
         </Swiper>
+
+        <div className="hero-bottom">
+          <span>SCROLL TO EXPLORE</span>
+          <div className="scroll-line">
+            <span />
+          </div>
+        </div>
+
+        <div className="hero-index">
+          <span>01</span>
+          <span className="index-divider" />
+          <span>03</span>
+        </div>
       </header>
 
-      {/* 템플릿 하이라이트 섹션 */}
-      <section className="home-template-highlight">
-        <div className="container">
-          <div className="section-header">
-            <span>PREMIUM SOLUTION</span>
-            <h2>Template Line-up</h2>
+      {/* ======================================
+          INTRO SECTION
+      ====================================== */}
+
+      <section className="home-intro-section">
+        <div className="section-inner intro-inner">
+          <div className="intro-label">
+            <span>ABOUT YKINAS</span>
+            <span className="intro-line" />
           </div>
 
-          {latestTemplate ? (
+          <div className="intro-content">
+            <h2>
+              아이디어를 현실로,
+              <br />
+              <span className="highlight">디지털의 가능성을 완성합니다.</span>
+            </h2>
+
+            <p>
+              17년 차 프론트엔드 개발 및 UI/UX 퍼블리싱 경험을 바탕으로
+              기획부터 디자인, 개발, 배포와 유지보수까지 직접 수행합니다.
+              기술과 디자인을 연결해 비즈니스에 필요한 실질적인 결과물을 만듭니다.
+            </p>
+
+            <div className="intro-stat-list">
+              <div>
+                <strong>17<span>+</span></strong>
+                <small>YEARS EXPERIENCE</small>
+              </div>
+              <div>
+                <strong>01</strong>
+                <small>DIRECT PARTNER</small>
+              </div>
+              <div>
+                <strong>END<span>-</span>TO<span>-</span>END</strong>
+                <small>PROJECT EXECUTION</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================
+          PLATFORM SECTION
+      ====================================== */}
+
+      <section className="platform-section">
+        <div className="section-inner">
+          <div className="section-heading">
+            <div>
+              <span className="section-eyebrow">PLATFORMS & TECHNOLOGY</span>
+              <h2>
+                The Right Platform.
+                <br />
+                <span className="highlight">The Right Solution.</span>
+              </h2>
+            </div>
+
+            <p>
+              비즈니스의 목적과 운영 환경에 맞춰
+              <br className="desktop-only" />
+              최적의 웹 플랫폼을 선택하고 구축합니다.
+            </p>
+          </div>
+
+          <div className="platform-grid">
+            {PLATFORMS.map((platform) => {
+              const Icon = platform.icon;
+
+              return (
+                <article className="platform-card" key={platform.id}>
+                  <div className="platform-card-top">
+                    <span className="platform-number">{platform.number}</span>
+                    <Icon size={30} strokeWidth={1.4} />
+                  </div>
+
+                  <span className="platform-category">
+                    {platform.category}
+                  </span>
+
+                  <h3>{platform.name}</h3>
+
+                  <p>{platform.desc}</p>
+
+                  <div className="platform-tags">
+                    {platform.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+
+                  <div className="platform-bottom">
+                    <span>EXPLORE SOLUTIONS</span>
+                    <ArrowRight size={18} />
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================
+          SERVICES SECTION
+      ====================================== */}
+
+      <section id="services" className="services-section">
+        <div className="section-inner">
+          <div className="section-heading">
+            <div>
+              <span className="section-eyebrow">WHAT WE DO</span>
+              <h2>
+                From Concept
+                <br />
+                <span className="highlight">To Completion.</span>
+              </h2>
+            </div>
+
+            <p>
+              단순한 화면 제작을 넘어
+              <br className="desktop-only" />
+              실제 운영과 성장까지 고려합니다.
+            </p>
+          </div>
+
+          <div className="service-grid">
+            <article className="service-card">
+              <div className="service-icon">
+                <Monitor size={34} />
+              </div>
+              <span className="service-number">01 / WEB</span>
+              <h3>홈페이지 제작</h3>
+              <p>
+                브랜드의 정체성과 비즈니스 목표를 반영한
+                반응형 홈페이지를 제작합니다.
+              </p>
+              <ul>
+                <li>기업 및 브랜드 홈페이지</li>
+                <li>UI/UX 디자인 및 퍼블리싱</li>
+                <li>반응형 웹사이트</li>
+              </ul>
+            </article>
+
+            <article className="service-card">
+              <div className="service-icon">
+                <ShoppingCart size={34} />
+              </div>
+              <span className="service-number">02 / COMMERCE</span>
+              <h3>쇼핑몰 구축</h3>
+              <p>
+                상품과 주문, 결제 및 운영 환경을 고려한
+                안정적인 이커머스 플랫폼을 구축합니다.
+              </p>
+              <ul>
+                <li>국내 및 글로벌 쇼핑몰</li>
+                <li>커머스 UI/UX 커스터마이징</li>
+                <li>기능 및 모듈 개발</li>
+              </ul>
+            </article>
+
+            <article className="service-card">
+              <div className="service-icon">
+                <Wrench size={34} />
+              </div>
+              <span className="service-number">03 / MAINTENANCE</span>
+              <h3>유지보수 & 관리</h3>
+              <p>
+                안정적인 사이트 운영을 위해
+                오류 수정부터 기능 개선까지 지원합니다.
+              </p>
+              <ul>
+                <li>오류 수정 및 기능 개선</li>
+                <li>콘텐츠 및 디자인 변경</li>
+                <li>운영 환경 관리</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================
+          TEMPLATE HIGHLIGHT
+      ====================================== */}
+
+      <section className="home-template-highlight">
+        <div className="section-inner">
+          <div className="template-top-label">
+            <span>YKINAS PREMIUM COLLECTION</span>
+            <span>DESIGN / FUNCTION / PERFORMANCE</span>
+          </div>
+
+          <div className="section-header">
+            <span className="section-eyebrow">PREMIUM SOLUTION</span>
+            <h2>
+              Template
+              <span className="highlight"> Line-up.</span>
+            </h2>
+            <p>
+              완성도 높은 디자인과 실용적인 기능을 결합한
+              <br className="desktop-only" />
+              YKINAS 프리미엄 템플릿을 만나보세요.
+            </p>
+          </div>
+
+          {templateLoading ? (
+            <div className="loading-shimmer">
+              <span />
+              템플릿 정보를 불러오는 중입니다.
+            </div>
+          ) : latestTemplate ? (
             <div className="highlight-flex">
               <div className="highlight-content">
-                <span className="cat-tag">{latestTemplate.category}</span>
+                <span className="cat-tag">
+                  {latestTemplate.category || 'PREMIUM TEMPLATE'}
+                </span>
+
                 <h3>{latestTemplate.title}</h3>
+
                 <p className="highlight-desc">
                   {latestTemplate.description}
                 </p>
+
                 <ul className="feature-list">
-                  <li><Sparkles size={18} /> 하이엔드 최적화 UI/UX 디자인</li>
-                  <li><Sparkles size={18} /> {latestTemplate.price_info || '상담 후 결정'}</li>
-                  <li><Sparkles size={18} /> SEO 엔진 최적화 및 모바일 대응</li>
+                  <li>
+                    <CheckCircle2 size={18} />
+                    하이엔드 최적화 UI/UX 디자인
+                  </li>
+                  <li>
+                    <CheckCircle2 size={18} />
+                    {latestTemplate.price_info || '상담 후 결정'}
+                  </li>
+                  <li>
+                    <CheckCircle2 size={18} />
+                    SEO 및 모바일 환경 대응
+                  </li>
                 </ul>
-                <Button text="템플릿 자세히 보기" onClick={() => navigate('/templates')} />
-              </div>
-              <div className="highlight-image" onClick={() => navigate('/templates')}>
-                <img
-                  alt={latestTemplate.title}
-                  src={latestTemplate.thumbnail_url}
-                  onError={(e) => e.target.src = 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800'}
+
+                <Button
+                  text="템플릿 자세히 보기"
+                  onClick={() => navigate('/templates')}
                 />
+              </div>
+
+              <div
+                className="highlight-image"
+                onClick={() => navigate('/templates')}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') navigate('/templates');
+                }}
+              >
+                {latestTemplate.thumbnail_url ? (
+                  <img
+                    src={latestTemplate.thumbnail_url}
+                    alt={latestTemplate.title}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
+                ) : (
+                  <div className="template-image-placeholder">
+                    <Laptop size={52} />
+                    <span>YKINAS TEMPLATE</span>
+                  </div>
+                )}
+
+                <div className="template-image-caption">
+                  <span>DISCOVER MORE</span>
+                  <ArrowRight size={20} />
+                </div>
               </div>
             </div>
           ) : (
-            <div className="loading-shimmer">템플릿을 불러오는 중입니다...</div>
+            <div className="template-empty">
+              <span>NEW COLLECTION</span>
+              <p>새로운 템플릿을 준비하고 있습니다.</p>
+            </div>
           )}
         </div>
       </section>
 
-      {/* 서비스 섹션 */}
-      <section id="services" className="service-grid">
-        <div className="service-card">
-          <Monitor className="service-icon" size={40} style={{ stroke: 'var(--icon-color)' }} />
-          <h3>홈페이지 제작</h3>
-          <p>브랜드 아이덴티티를 반영한<br />완성도 높은 디지털 결과물을 제작합니다.</p>
-        </div>
-        <div className="service-card">
-          <ShoppingCart className="service-icon" size={40} style={{ stroke: 'var(--icon-color)' }} />
-          <h3>쇼핑몰 구축</h3>
-          <p>결제·상품·주문 관리까지 고려한<br />안정적인 이커머스 환경을 구축합니다.</p>
-        </div>
-        <div className="service-card">
-          <Settings className="service-icon" size={40} style={{ stroke: 'var(--icon-color)' }} />
-          <h3>유지보수 &amp; 관리</h3>
-          <p>오류 수정, 콘텐츠 변경, 기능 개선 등<br />지속적인 웹사이트 관리를 지원합니다.</p>
+      {/* ======================================
+          PROCESS SECTION
+      ====================================== */}
+
+      <section className="process-section">
+        <div className="section-inner">
+          <div className="section-heading">
+            <div>
+              <span className="section-eyebrow">HOW WE WORK</span>
+              <h2>
+                One Process.
+                <br />
+                <span className="highlight">Complete Delivery.</span>
+              </h2>
+            </div>
+
+            <p>
+              불필요한 중간 과정 없이
+              <br className="desktop-only" />
+              기획부터 운영까지 직접 진행합니다.
+            </p>
+          </div>
+
+          <div className="process-grid">
+            <article className="process-item">
+              <div className="process-icon">
+                <Search size={24} />
+              </div>
+              <span>STEP 01</span>
+              <h3>Planning</h3>
+              <p>요구사항 분석 및<br />프로젝트 방향 설정</p>
+            </article>
+
+            <div className="process-arrow">
+              <ChevronRight size={20} />
+            </div>
+
+            <article className="process-item">
+              <div className="process-icon">
+                <Palette size={24} />
+              </div>
+              <span>STEP 02</span>
+              <h3>Design</h3>
+              <p>브랜드 분석 및<br />UI/UX 디자인</p>
+            </article>
+
+            <div className="process-arrow">
+              <ChevronRight size={20} />
+            </div>
+
+            <article className="process-item">
+              <div className="process-icon">
+                <Code2 size={24} />
+              </div>
+              <span>STEP 03</span>
+              <h3>Development</h3>
+              <p>프론트엔드 개발 및<br />기능 구현</p>
+            </article>
+
+            <div className="process-arrow">
+              <ChevronRight size={20} />
+            </div>
+
+            <article className="process-item">
+              <div className="process-icon">
+                <Rocket size={24} />
+              </div>
+              <span>STEP 04</span>
+              <h3>Launch</h3>
+              <p>검수 및 배포<br />운영과 유지보수</p>
+            </article>
+          </div>
         </div>
       </section>
 
-      {/* 포트폴리오 섹션 */}
+      {/* ======================================
+          PORTFOLIO SECTION
+      ====================================== */}
+
       <section className="home-portfolio ykinas-portfolio">
-        <div className="section-header">
-          <span>PORTFOLIO</span>
-          <h2>Latest Projects</h2>
-        </div>
+        <div className="section-inner">
+          <div className="section-heading portfolio-heading">
+            <div>
+              <span className="section-eyebrow">SELECTED WORKS</span>
+              <h2>
+                Latest
+                <span className="highlight"> Projects.</span>
+              </h2>
+            </div>
 
-        <div className="portfolio-grid portfolio-preview-list">
-          {previewProjects.map((project) => (
-            <PreviewItem key={project.id} project={project} navigate={navigate} />
-          ))}
-        </div>
+            <button
+              type="button"
+              className="text-link"
+              onClick={() => navigate('/portfolio')}
+            >
+              VIEW ALL PROJECTS
+              <ArrowRight size={18} />
+            </button>
+          </div>
 
-        <div className="view-more-center">
-          <Button text="전체 포트폴리오 보기" onClick={() => navigate('/portfolio')} />
+          {previewProjects.length > 0 ? (
+            <div className="portfolio-preview-list">
+              {previewProjects.map((project) => (
+                <PreviewItem
+                  key={project.id}
+                  project={project}
+                  navigate={navigate}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="portfolio-empty">
+              <Code2 size={30} />
+              <p>프로젝트를 준비하고 있습니다.</p>
+            </div>
+          )}
+
+          <div className="view-more-center">
+            <Button
+              text="전체 포트폴리오 보기"
+              onClick={() => navigate('/portfolio')}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================
+          FINAL CTA
+      ====================================== */}
+
+      <section className="home-final-cta">
+        <div className="cta-orbit orbit-one" />
+        <div className="cta-orbit orbit-two" />
+
+        <div className="cta-content">
+          <span className="section-eyebrow">LET'S BUILD SOMETHING GREAT</span>
+
+          <h2>
+            Your Next Project.
+            <br />
+            <span className="highlight">Starts Here.</span>
+          </h2>
+
+          <p>
+            새로운 홈페이지와 쇼핑몰, 기능 개선까지.
+            <br />
+            비즈니스에 필요한 디지털 솔루션을 함께 설계합니다.
+          </p>
+
+          <Button
+            text="프로젝트 의뢰하기"
+            onClick={handleInquiry}
+          />
+
+          <span className="cta-footnote">
+            YKINAS · WEB & COMMERCE SOLUTIONS
+          </span>
         </div>
       </section>
 
