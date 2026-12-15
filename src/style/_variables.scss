@@ -20,6 +20,36 @@ $mobile-small: 320px;
 $fold-screen: 280px;
 $naver-green: #03c75a;
 
+
+// ==========================================
+// YKINAS COLOR SYSTEM
+// ==========================================
+
+// Neutral Scale
+$neutral-50: #f7f8f8;
+$neutral-100: #e8eaeb;
+$neutral-200: #d1d5d7;
+$neutral-300: #aeb4b8;
+$neutral-400: #858d92;
+$neutral-500: #646d73;
+$neutral-600: #454d52;
+$neutral-700: #30373b;
+$neutral-800: #1c2226;
+$neutral-900: #101417;
+$neutral-950: #080b0d;
+
+// Technical Accent
+$accent-green: #4aba48;
+$accent-cyan: #00d9e8;
+$accent-blue: #2878ff;
+
+// Semantic
+$success-color: #4aba48;
+$warning-color: #f0ad4e;
+$error-color: #ed5b5b;
+$info-color: #3997d8;
+
+
 // ==========================================
 // 2. 테마 스타일 주입 믹스인 (중복 방지 핵심)
 // ==========================================
@@ -62,7 +92,45 @@ $naver-green: #03c75a;
     --icon-color: #{$ykinas-blue}; // 클릭 시(라이트 모드) 블루로 변경
 
     --section-grad: #f7f9f8;
+
+    // Typography
+    --text-primary: #1a2b2f;
+
+
+    // ==========================================
+    // Extended Theme Mapping
+    // ==========================================
+
+    $text-secondary: var(--text-secondary);
+    $text-muted: var(--text-muted);
+    $text-disabled: var(--text-disabled);
+
+    $surface-1: var(--surface-1);
+    $surface-2: var(--surface-2);
+    $surface-3: var(--surface-3);
+    $surface-4: var(--surface-4);
+
+    $border-subtle: var(--border-subtle);
+    $border-default: var(--border-default);
+    $border-strong: var(--border-strong);
+
+    $footer-bg: var(--footer-bg);
+    $footer-text: var(--footer-text);
+    $footer-muted: var(--footer-muted);
+
+    $accent-color: var(--accent-color);
+    $accent-secondary: var(--accent-secondary);
+    $accent-highlight: var(--accent-highlight);
+
+    $hover-bg: var(--hover-bg);
+    $active-bg: var(--active-bg);
+
+    $shadow-sm: var(--shadow-sm);
+    $shadow-md: var(--shadow-md);
+    $shadow-lg: var(--shadow-lg);
   }
+
+
 
   // [DARK MODE - 전환 시]
   [data-theme='dark'] {
@@ -112,6 +180,42 @@ $naver-green: #03c75a;
     --toggle-hover-bg: rgba(74, 186, 72, 0.1); // 호버 시 연한 그린 빛
 
     --section-grad: linear-gradient(180deg, #050505 0%, #0a0a10 100%);
+
+    // Typography
+    --text-primary: #f2f4f5;
+    --text-secondary: #aeb7bc;
+    --text-muted: #7e898f;
+    --text-disabled: #535d62;
+
+    // Neutral
+    --surface-1: #111619;
+    --surface-2: #171d21;
+    --surface-3: #20282d;
+    --surface-4: #293238;
+
+    // Border
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-default: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.22);
+
+    // Footer
+    --footer-bg: #080b0d;
+    --footer-text: #aeb7bc;
+    --footer-muted: #737e84;
+
+    // Accent
+    --accent-color: #4aba48;
+    --accent-secondary: #43b4c9;
+    --accent-highlight: #3997ff;
+
+    // Interactive
+    --hover-bg: rgba(255, 255, 255, 0.05);
+    --active-bg: rgba(255, 255, 255, 0.1);
+
+    // Shadow
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);
   }
 }
 
