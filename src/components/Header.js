@@ -116,7 +116,8 @@ function Header() {
           <Link to="/audit" className="nav-audit-btn" onClick={closeMenu}>
             무료 웹 진단
           </Link>
-          <Link to="/about">About</Link>
+          <Link to="/about" onClick={closeMenu}>
+          </Link>
           {/* 🚀 모바일 템플릿 메뉴 추가 */}
           <Link to="/templates" onClick={closeMenu}>
             템플릿
