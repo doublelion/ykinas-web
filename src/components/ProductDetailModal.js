@@ -26,16 +26,20 @@ const useLazyReveal = (options = { threshold: 0.1 }) => {
   return [elementRef, isVisible];
 };
 
-// ✅ 클래스명을 detail-grid-item으로 통일하고, 드래그 시 이미지 고스트 현상 방지(draggable="false")
-const DetailSection = ({ imgUrl }) => {
-  const [ref, isVisible] = useLazyReveal();
-
+const DetailSection = ({ imgUrl, isPriority }) => {
   return (
-    <div ref={ref} className={`detail-grid-item ${isVisible ? 'revealed' : ''}`}>
-      {isVisible && <img src={imgUrl} alt="상세 컷" draggable="false" />}
+    <div className="detail-grid-item">
+      <img
+        src={imgUrl}
+        alt="상세 컷"
+        draggable="false"
+        loading={isPriority ? 'eager' : 'lazy'}
+        decoding="async"
+      />
     </div>
   );
 };
+
 
 const ProductDetailModal = ({ project, onClose }) => {
   const dummyDetailImages = [
@@ -111,7 +115,6 @@ const ProductDetailModal = ({ project, onClose }) => {
           <span>Scroll & Drag to View</span>
         </div>
 
-        {/* ✅ 드래그 이벤트 바인딩 및 cursor 제어를 위한 active 클래스 추가 */}
         <div
           className={`modal-content-scroll ${isDragging ? 'active' : ''}`}
           ref={scrollRef}
@@ -120,12 +123,16 @@ const ProductDetailModal = ({ project, onClose }) => {
           onMouseUp={handleMouseUp}
           onMouseMove={handleMouseMove}
         >
-          {/* ✅ editorial-layout 대신 horizontal-layout 적용 */}
           <div className="horizontal-layout">
-            {dummyDetailImages.map((img) => (
-              <DetailSection key={img.id} imgUrl={img.url} />
+            {dummyDetailImages.map((img, index) => (
+              <DetailSection
+                key={img.id}
+                imgUrl={img.url}
+                isPriority={index < 3}
+              />
             ))}
           </div>
+
         </div>
 
       </div>

@@ -212,17 +212,19 @@
     }
 
     @media (min-width: 768px) {
+      flex-shrink: 0; // 가로 flex 컨테이너에서 너비 축소 방지
       height: 100%;
       width: auto;
 
       img {
         height: 100%;
-        width: auto; // 높이에 맞춰 너비 자동 비율 조절
-        max-width: none; // 부모 컨테이너 제약 해제
+        width: auto;
+        max-width: none;
         object-fit: contain;
       }
     }
   }
+
 }
 
 @keyframes fadeIn {
