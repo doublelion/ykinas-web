@@ -5,217 +5,170 @@
   padding: 60px 20px;
   background-color: var(--bg-color);
   border-top: 1px solid var(--border-line);
-  transition: background-color 0.3s $ease-ykinas;
+  transition: background-color 0.3s $ease-ykinas, border-color 0.3s $ease-ykinas;
 
   .footer-container {
     max-width: $max-width;
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
     text-align: center;
+  }
 
-    .footer-middle {
-      display: flex;
+  // 상단: 비즈니스 정보
+  .business-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+
+    .info-item {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      font-size: 12px;
+      color: var(--footer-text, $text-gray);
+      line-height: 1.8;
+      white-space: nowrap;
 
-      .social-links {
-        .naver-blog-btn {
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          padding: 8px 0;
-          background: none;
-          border: none;
-          border-bottom: 1px solid transparent;
-          border-radius: 0; 
+      strong {
+        font-weight: 600;
+        margin-right: 4px;
+        color: var(--text-color);
+      }
+
+      .biz-info-btn {
+        margin-left: 6px;
+        padding: 0;
+        background: none;
+        border: none;
+        color: var(--footer-text, $text-gray);
+        font-size: 12px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+
+        &:hover {
           color: var(--text-color);
-          font-size: 12px;
-          text-decoration: none;
+        }
+      }
+
+      &:not(:last-child)::after {
+        content: '|';
+        margin-left: 14px;
+        font-size: 10px;
+        font-weight: normal;
+        opacity: 0.25;
+      }
+    }
+  }
+
+  // 중단: 인증 배지 & 소셜 링크
+  .footer-middle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 16px;
+
+    .cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cert-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-line);
+      border-radius: 10px;
+      background-color: var(--hover-bg, rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(6px);
+      font-size: 12px;
+      color: var(--text-color);
+      transition: border-color 0.25s $ease-ykinas, transform 0.25s $ease-ykinas;
+
+      .badge-icon {
+        color: $ykinas-green;
+        font-size: 11px;
+        line-height: 1;
+      }
+
+      .badge-text {
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        opacity: 0.9;
+      }
+
+      // 디자인 전문회사 배지 포인트
+      &--design {
+        .badge-icon {
+          color: $ykinas-teal;
+        }
+      }
+    }
+
+    .social-links {
+      .naver-blog-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 2px;
+        background: none;
+        border: none;
+        border-bottom: 1px solid transparent;
+        color: var(--text-color);
+        font-size: 12px;
+        text-decoration: none;
+        opacity: 0.85;
+        transition: all 0.2s ease;
+
+        img {
+          width: 15px;
+          height: 15px;
+          object-fit: contain;
+          filter: grayscale(1);
+          opacity: 0.6;
           transition: all 0.2s ease;
+        }
+
+        &:hover {
+          opacity: 1;
+          border-bottom-color: $naver-green;
 
           img {
-            width: 15px;
-            height: 15px;
-            filter: grayscale(1);
-            opacity: 0.6;
-          }
-
-          // 로고도 톤다운
-
-          &:hover {
-            border-bottom: 1px solid $naver-green;
-
-            img {
-              filter: grayscale(0);
-              opacity: 1;
-            }
+            filter: grayscale(0);
+            opacity: 1;
           }
         }
       }
     }
   }
 
-  .business-info {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 12px; // 항목 간 간격
-    margin-bottom: 10px;
-
-    .info-item {
-      font-size: 12px;
-      color: var(--footer-text, $text-gray);
-      line-height: 1.8;
-      white-space: nowrap; // 줄바꿈 방지
-
-      // '상호명', '대표자' 같은 제목 부분 스타일
-      strong {
-        font-weight: 600;
-        margin-right: 4px;
-        color: var(--text-color); // 제목은 조금 더 선명하게
-      }
-
-      // 항목 사이 구분선
-      &:not(:last-child)::after {
-        content: '|';
-        margin-left: 12px;
-        font-weight: normal;
-        opacity: 0.2;
-      }
-    }
-  }
-
+  // 하단: 카피라이트
   .copyright {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--text-color);
-    opacity: 0.6;
-    margin-top: 8px;
+    opacity: 0.55;
+    margin-top: 4px;
+    letter-spacing: 0.04em;
 
     strong {
-      color: $ykinas-green; // 브랜드 컬러 포인트
+      color: $ykinas-green;
       font-weight: 600;
+      letter-spacing: 0.08em;
 
       span {
-        font-size: 1.15rem;
-        font-weight: 600;
-        letter-spacing: inherit;
-      }
-    }
-  }
-}
-
-
-.footer {
-  width: 100%;
-  padding: 60px 20px;
-  background-color: var(--bg-color);
-  border-top: 1px solid var(--border-line);
-  transition: all 0.3s $ease-ykinas;
-
-  .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-  }
-
-  // 비즈니스 정보: 모바일에서도 최대한 가로 정렬 유지
-  .business-info {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 16px;
-    font-size: 13px;
-    color: var(--text-color);
-    opacity: 0.8;
-
-    .info-item {
-      display: flex;
-      align-items: center;
-      white-space: nowrap; // 텍스트 줄바꿈 방지
-
-      strong {
-        margin-right: 4px;
+        font-size: 1.05em;
         font-weight: 600;
       }
-
-      &:not(:last-child)::after {
-        content: "|";
-        margin-left: 16px;
-        font-size: 10px;
-        opacity: 0.3;
-      }
-    }
-  }
-
-  // 중소기업 인증 배지
-  .cert-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border: 1px solid var(--border-line);
-    border-radius: 10px;
-    background-color: rgba(var(--bg-rgb), 0.5);
-    backdrop-filter: blur(6px);
-    font-size: 12px;
-    color: var(--text-color);
-    transition: all 0.3s $ease-ykinas;
-
-    .badge-icon {
-      color: $naver-green;
-    }
-
-    .badge-text {
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      opacity: 0.9;
-    }
-  }
-
-  // 네이버 블로그 버튼 (제공된 이미지 활용)
-  .social-links {
-    .naver-blog-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      background: var(--card-bg); // 다크모드 대응 배경
-      border: 1px solid var(--border-line);
-      border-radius: 50px;
-      text-decoration: none;
-      color: var(--text-color);
-      font-weight: 600;
-      font-size: 14px;
-      transition: transform 0.2s $ease-ykinas;
-
-      img {
-        width: 20px;
-        height: 20px;
-        object-fit: contain;
-      }
-
-      &:hover {
-        transform: translateY(-3px);
-        border-color: $naver-green;
-      }
-    }
-  }
-
-  .copyright {
-    font-size: 12px;
-    color: var(--text-color);
-    opacity: 0.5;
-
-    strong {
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    span {
-      color: $naver-green;
     }
   }
 
@@ -224,10 +177,14 @@
     padding: 40px 15px;
 
     .business-info {
-      gap: 5px 10px;
+      gap: 4px 10px;
 
       .info-item {
         font-size: 11px;
+
+        .biz-info-btn {
+          font-size: 11px;
+        }
 
         &:not(:last-child)::after {
           margin-left: 10px;
@@ -235,9 +192,105 @@
       }
     }
 
-    .cert-badge {
-      font-size: 11px;
-      padding: 5px 10px;
+    .footer-middle {
+      gap: 10px;
+
+      .cert-badge {
+        font-size: 11px;
+        padding: 5px 10px;
+      }
     }
+  }
+}
+
+// 기존 .cert-badge 내부에 아래 수정자 추가
+.cert-badge {
+  &--clickable {
+    cursor: pointer;
+    font-family: inherit;
+
+    &:hover {
+      border-color: $ykinas-teal;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// 인증서 라이트박스 모달
+.cert-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  animation: certFadeIn 0.2s $ease-ykinas;
+}
+
+.cert-modal-content {
+  position: relative;
+  max-width: 540px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: certZoomIn 0.25s $ease-ykinas;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    user-select: none;
+  }
+
+  .cert-modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: rotate(90deg);
+    }
+  }
+}
+
+@keyframes certFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes certZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
