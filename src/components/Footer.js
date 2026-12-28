@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import '../style/Footer.scss';
 import naverTalkIcon from '../assets/images/logo_navertalk_02.png';
-import designCertImg from '../assets/images/design_cert_ykinas.webp'; // 변환한 webp 경로
+import designCertImg from '../assets/images/cert_kidp_design.webp'; // 변환한 webp 경로
 
 function Footer() {
   const currentYear = new Date().getFullYear();
